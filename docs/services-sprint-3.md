@@ -23,7 +23,6 @@ Tous les chemins ci-dessous sont dans le module `domain`, sous le package `be.pr
 
 Chaque méthode d’implémentation contient des **TODO numérotés dans l’ordre du scénario**, puis une `UnsupportedOperationException`. Remplacer les TODO par son code et supprimer cette exception lorsque la méthode fonctionne. Une liste vide ou `null` retournés artificiellement ne constituent pas une implémentation.
 
-Les quatre commandes dans `service.command` définissent les données métier d’entrée : `CreationMedicament`, `ModificationPharmacie`, `CreationLot`, `CreationPartenaire`. Ce sont des records Java du domaine, pas des DTO HTTP. Le futur mapper REST transforme le DTO validé en commande. Les annotations Bean Validation et les codes HTTP restent dans `rest`.
 
 ## Retrouver l’analyse UML dans le code
 
@@ -35,7 +34,7 @@ Les consignes traduisent le périmètre des tickets et de [sprint-2.md](sprint-2
 | Diagramme d’activité | Quelles actions, décisions et branches alternatives ? | Ordre des contrôles et opérations dans les TODO |
 | Diagramme de séquence | Qui appelle qui et avec quelles données ? | Contrôleur → service → repositories et entités |
 | Diagramme d’états | Quel état initial ? Quelles transitions sont autorisées ? | État `A_COMPLETER` fixé par le serveur pour un nouveau lot ; opérations de transition à spécifier ensuite |
-| Diagramme de classes | Quels attributs, relations et types ? | Commandes, construction des entités et chargement de leurs références |
+| Diagramme de classes | Quels attributs, relations et types ? | DTO, construction des entités et chargement de leurs références |
 | Scénarios d’erreur | Que faire si l’acteur ou les données ne conviennent pas ? | Exceptions métier et tests de refus |
 
 Il n’y a pas un service par diagramme. Une méthode réalise un cas d’utilisation ou une opération cohérente de celui-ci ; plusieurs documents peuvent décrire le même comportement.
@@ -88,3 +87,15 @@ Ces services restent fonctionnels et testés. Ne pas les remplacer par des TODO.
 6. Exécuter `./mvnw.cmd verify`, puis ouvrir une PR vers `develop` depuis une branche `feature/PHARMA-XX-prenom-api`.
 
 La compilation et les tests existants peuvent être verts alors que les quatre services métier contiennent encore leurs TODO : cela valide la non-régression du socle, pas l’achèvement des tickets étudiants. Les nouveaux tests métier doivent réellement appeler les méthodes à réaliser.
+
+## Parcours simplifié : les DTO directement dans les services
+
+`JSON → Request DTO → Mapper → Service → Repository`
+
+Les DTO d’entrée se trouvent dans `domain.dto.request`. Ils sont partagés : le contrôleur reçoit ce même type avec `@RequestBody @Valid`, puis le transmet directement à la méthode du service. Il n’y a aucun objet d’entrée supplémentaire à construire.
+
+Le mapper convertit les DTO en entités et les entités en DTO de réponse lorsque nécessaire. Il ne valide pas les droits et n’appelle pas les repositories. Dans une écriture, le service contrôle les droits, charge les références et utilise le mapper pour les champs autorisés avant de sauvegarder. La position du mapper dépend donc du sens de conversion ; le schéma ci-dessus présente les responsabilités, pas un appel supplémentaire obligatoire avant chaque service.
+
+Le module `rest` dépend de `domain`. Les services utilisent `domain.dto.request`, jamais `rest.dto.request` : aucun cycle Maven ni nouveau module. Les DTO de réponse et les mappers REST existants restent dans `rest`. Les champs d’identité, rôles, états initiaux et horodatages serveur ne doivent pas être acceptés librement dans le DTO.
+
+Pour compléter un service : recevoir le DTO, contrôler les règles décrites dans les TODO, mapper les champs autorisés vers l’entité, associer les références chargées, puis appeler le repository. Le mapper de sortie produit la réponse sans exposer le graphe JPA ni les secrets.
