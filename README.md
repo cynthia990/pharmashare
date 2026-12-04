@@ -2,22 +2,35 @@
 
 Backend pédagogique de PharmaFacile, PROFACILE SRL. Java 25, Spring Boot 4.1.2, Maven Wrapper 3.9.16.
 
+## Sprint 3 : socle prêt pour les étudiants
+
+Le [guide PHARMA-19](docs/sprint-3-socle.md) explique le démarrage local, la connexion JWT, les comptes fictifs, les rôles et les contrôles de propriété à utiliser dans les services. Le [fichier HTTP](docs/sprint-3.http) permet de tester le socle. La [checklist PHARMA-20](docs/recette-sprint-3.md) prépare la recette collective du 18 décembre.
+
+```powershell
+.\mvnw.cmd verify
+.\scripts\start-local.ps1
+```
+
+Configurer `JAVA_HOME` vers un JDK 25. Le mode local génère ses secrets dans `.local/`, ignoré par Git, et utilise une base H2 persistante. L’API démarre sur `http://127.0.0.1:8080`. Les endpoints métier des quatre étudiants restent à implémenter ; le socle fournit `/api/health`, `/api/auth/login` et `/api/auth/me`.
+
 ## Organisation
 
 ```text
 domain/
   src/main/java/be/profacile/pharmashare/domain/
-    model/          entités JPA et énumérations à compléter
-    repository/     interfaces Spring Data à compléter
-    service/        services laissés vides pour l'exercice suivant
+    model/          entités JPA et énumérations du sprint 2
+    repository/     interfaces Spring Data et comptes du socle
+    service/        services métier à compléter au sprint 3
+    security/       identité et autorisations partagées
   src/test/java/be/profacile/pharmashare/domain/
     repository/     tests complets fournis aux étudiants
     support/        infrastructure de test fournie
 rest/
   src/main/java/be/profacile/pharmashare/rest/dto/
-    request/        futurs DTO de requête
-    response/       futurs DTO de réponse
-bootstrap/          démarrage Spring Boot fourni
+    request/        DTO de requête métier à compléter
+    response/       DTO de réponse métier à compléter
+  auth/             connexion, identité et DTO du socle
+bootstrap/          démarrage HTTP, JWT, migrations et données locales
 docs/sprint-2.md    consignes détaillées et contrat des champs
 ```
 
@@ -36,7 +49,7 @@ Installer un JDK 25 et sélectionner ce JDK dans IntelliJ pour le projet, Maven 
 
 Sous Linux et macOS, utiliser `sh mvnw`.
 
-Les classes de production et les repositories sont laissés vides. Les tests compilent grâce à une infrastructure de test qui inspecte les champs au moment de l'exécution. Ainsi, le bouton Play dans IntelliJ fonctionne dès l'import du projet et signale par exemple « Ajouter @Entity sur Medicament » ou « Ajouter le champ Medicament.id de type Long ».
+Les quatre contributions JPA du sprint 2 sont réunies sur cette branche. Les tests fournis inspectent les champs et annotations au moment de l'exécution et restent inchangés. Le bouton Play dans IntelliJ permet de les exécuter individuellement.
 
 Les tests vérifient ensuite les annotations JPA, les types, les accesseurs, l'héritage des repositories, la sauvegarde et la relecture sur H2 ainsi que les méthodes de recherche. La base de test est créée et détruite pour chaque exercice. H2 ne remplace pas une validation PostgreSQL avant déploiement.
 

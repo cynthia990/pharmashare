@@ -1,0 +1,42 @@
+@baseUrl = http://127.0.0.1:8080
+@pharmaciePassword = REMPLACER_LOCALEMENT
+@adminPassword = REMPLACER_LOCALEMENT
+@pharmacieToken = REMPLACER_LOCALEMENT
+@adminToken = REMPLACER_LOCALEMENT
+
+### Santé publique : 200
+GET {{baseUrl}}/api/health
+
+### Connexion pharmacie : 200 ; copier accessToken dans pharmacieToken localement
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{"email":"pharmacie1@example.invalid","motDePasse":"{{pharmaciePassword}}"}
+
+### Identité et pharmacie du compte : 200
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{pharmacieToken}}
+
+### Sans JWT : 401
+GET {{baseUrl}}/api/auth/me
+
+### Mauvais identifiants : 401
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{"email":"absent@example.invalid","motDePasse":"incorrect"}
+
+### Escalade de rôle dans le JSON refusée : 400
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{"email":"pharmacie1@example.invalid","motDePasse":"{{pharmaciePassword}}","role":"ADMIN"}
+
+### Connexion admin
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{"email":"admin@example.invalid","motDePasse":"{{adminPassword}}"}
+
+# Les endpoints métier des tickets PHARMA-15 à 18 seront testés après leur intégration.
+# Ne jamais commiter un mot de passe réel ni un jeton à la place des variables ci-dessus.

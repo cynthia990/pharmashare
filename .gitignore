@@ -4,3 +4,8 @@
 .vscode/
 .env
 *.log
+
+# Secrets et base locale : jamais versionnés
+.local/
+*.pem
+*.key
