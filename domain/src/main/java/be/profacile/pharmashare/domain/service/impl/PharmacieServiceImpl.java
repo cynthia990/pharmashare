@@ -4,7 +4,7 @@ import be.profacile.pharmashare.domain.model.Pharmacie;
 import be.profacile.pharmashare.domain.repository.*;
 import be.profacile.pharmashare.domain.security.*;
 import be.profacile.pharmashare.domain.service.PharmacieService;
-import be.profacile.pharmashare.domain.service.command.*;
+import be.profacile.pharmashare.domain.dto.request.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
@@ -43,9 +43,9 @@ public class PharmacieServiceImpl implements PharmacieService {
     // UML : Activité « modifier son profil » ; alternative « autre propriétaire » et PATCH partiel.
     @Override
     @Transactional
-    public Pharmacie modifier(Long id, ModificationPharmacie commande, CompteConnecte compte) {
+    public Pharmacie modifier(Long id, ModificationPharmacieRequest request, CompteConnecte compte) {
         // TODO 1. Appeler autorisation.verifier(compte, id) avant toute modification : propriétaire ou ADMIN uniquement.
-        // TODO 2. Vérifier id et commande ; charger la pharmacie, ou lever RessourceIntrouvableException.
+        // TODO 2. Vérifier id et request ; charger la pharmacie, ou lever RessourceIntrouvableException.
         // TODO 3. Pour chaque champ non null (nom, adresse), refuser le blanc et les longueurs supérieures à 255 ; un champ absent ou null conserve sa valeur.
         // TODO 4. Effectuer tous les contrôles avant les setters, puis appliquer seulement les changements présents.
         // TODO 5. Ne modifier ni id ni dateDernierePublication : cette date appartient au scénario de publication du stock, hors de ce ticket.

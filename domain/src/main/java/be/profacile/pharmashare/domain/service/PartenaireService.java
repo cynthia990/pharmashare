@@ -2,7 +2,7 @@ package be.profacile.pharmashare.domain.service;
 
 import be.profacile.pharmashare.domain.model.Partenaire;
 import be.profacile.pharmashare.domain.security.CompteConnecte;
-import be.profacile.pharmashare.domain.service.command.*;
+import be.profacile.pharmashare.domain.dto.request.*;
 import java.util.List;
 
 /** PHARMA-18 — Florent. Contrat des cas d’utilisation ; voir docs/services-sprint-3.md. */
@@ -18,7 +18,7 @@ public interface PartenaireService {
      * Activité de création d’un établissement, puis séquence service → repository.
      * Identité issue du JWT vérifié, jamais du JSON client.
      */
-    Partenaire creer(CreationPartenaire commande, CompteConnecte compte);
+    Partenaire creer(CreationPartenaireRequest request, CompteConnecte compte);
 
     /**
      * Scénario administratif d’habilitation ; alternative « acteur non autorisé ».
