@@ -4,7 +4,6 @@ import be.profacile.pharmashare.domain.model.Partenaire;
 import be.profacile.pharmashare.domain.repository.*;
 import be.profacile.pharmashare.domain.security.*;
 import be.profacile.pharmashare.domain.service.PartenaireService;
-import be.profacile.pharmashare.domain.dto.request.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
@@ -19,6 +18,7 @@ public class PartenaireServiceImpl implements PartenaireService {
         this.partenaires = partenaires;
     }
 
+    // Contrat de référence : PartenaireServiceExerciceTest (-Pexercices-services).
     // UML : Scénario de consultation des partenaires ; branche « uniquement les habilités ».
     @Override
     public List<Partenaire> rechercher(Boolean habilite, CompteConnecte compte) {
@@ -30,18 +30,21 @@ public class PartenaireServiceImpl implements PartenaireService {
         throw new UnsupportedOperationException("PHARMA-18 : PartenaireService.rechercher à implémenter");
     }
 
+    // Contrat de référence : PartenaireServiceExerciceTest (-Pexercices-services).
     // UML : Activité de création d’un établissement, puis séquence service → repository.
     @Override
     @Transactional
-    public Partenaire creer(CreationPartenaireRequest request, CompteConnecte compte) {
+    public Partenaire creer(Partenaire donnees, CompteConnecte compte) {
+        // TODO : donnees vient du mapper REST ; vérifier ses champs métier. Les relations sont chargées via les identifiants séparés, jamais acceptées aveuglément.
         // TODO 1. Vérifier compte.estAdmin() avec compte non null ; sinon AccesInterditException.
-        // TODO 2. Vérifier que request est présente ; contrôler nom, type, pays et adresse non blancs, de longueur maximale 255.
+        // TODO 2. Vérifier que donnees est présente ; contrôler nom, type, pays et adresse non blancs, de longueur maximale 255.
         // TODO 3. Construire Partenaire et renseigner les quatre champs, sans accepter un id du client.
         // TODO 4. Initialiser habilite à false côté serveur : convention pédagogique de cet exercice, à comparer au scénario validé avec l’encadrant.
         // TODO 5. Appeler partenaires.saveAndFlush puis retourner l’entité ; le contrôleur futur renverra un DTO et 201.
         throw new UnsupportedOperationException("PHARMA-18 : PartenaireService.creer à implémenter");
     }
 
+    // Contrat de référence : PartenaireServiceExerciceTest (-Pexercices-services).
     // UML : Scénario administratif d’habilitation ; alternative « acteur non autorisé ».
     @Override
     @Transactional

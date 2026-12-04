@@ -4,7 +4,7 @@ Backend pédagogique de PharmaFacile, PROFACILE SRL. Java 25, Spring Boot 4.1.2,
 
 ## Sprint 3 : socle prêt pour les étudiants
 
-Les quatre [services métier guidés](docs/services-sprint-3.md) sont définis par des interfaces dans `domain.service` et des classes `Impl` dans `domain.service.impl`. Chaque méthode contient des TODO numérotés reliant le scénario UML aux opérations à implémenter. Les DTO d’entrée sont dans `domain.dto.request`.
+Les quatre [services métier guidés](docs/services-sprint-3.md) sont définis par des interfaces dans `domain.service` et des classes `Impl` dans `domain.service.impl`. Chaque méthode contient des TODO numérotés reliant le scénario UML aux opérations à implémenter. Les DTO d’entrée sont dans `rest.dto.request`.
 
 Le [guide PHARMA-19](docs/sprint-3-socle.md) explique le démarrage local, la connexion JWT, les comptes fictifs, les rôles et les contrôles de propriété à utiliser dans les services. Le [fichier HTTP](docs/sprint-3.http) permet de tester le socle. La [checklist PHARMA-20](docs/recette-sprint-3.md) prépare la recette collective du 18 décembre.
 
@@ -90,3 +90,5 @@ Sources de versions consultées le 19 novembre 2026
 - [Compatibilité Java et Maven](https://docs.spring.io/spring-boot/system-requirements.html)
 - [Maven](https://maven.apache.org/download.cgi)
 - [Java et support](https://www.oracle.com/java/technologies/java-se-support-roadmap.html)
+
+Les DTO et mappers sont dans `rest`. Lire [le guide services et tests](docs/services-sprint-3.md) : le build standard valide la référence ; `-Pexercices-services` active les contrats métier à faire passer avant de terminer son ticket.
