@@ -1,6 +1,7 @@
 package be.profacile.pharmashare.domain.security;
 
 import be.profacile.pharmashare.domain.model.Compte;
+import be.profacile.pharmashare.domain.service.impl.AuthentificationServiceImpl;
 import be.profacile.pharmashare.domain.repository.CompteRepository;
 import be.profacile.pharmashare.domain.exception.AuthentificationRefuseeException;
 import org.junit.jupiter.api.*;
@@ -15,7 +16,7 @@ import static org.mockito.Mockito.*;
 class AuthentificationServiceTest {
     @Mock CompteRepository comptes;
     @Mock MotsDePasse motsDePasse;
-    @InjectMocks AuthentificationService service;
+    @InjectMocks AuthentificationServiceImpl service;
     Compte compte() { return new Compte("admin@example.invalid", "hash-fictif", RoleCompte.ADMIN, null); }
     @Test void normaliseLEmailEtRetourneUneIdentiteSansHash() {
         var compte=compte();

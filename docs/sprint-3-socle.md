@@ -6,13 +6,14 @@ Prérequis : Git, accès au dépôt, JDK 25 et PowerShell. Le wrapper fournit Ma
 
 ```powershell
 git fetch origin
-git switch codex/PHARMA-19-socle-jwt
+git switch develop
+git pull --ff-only origin develop
 $env:JAVA_HOME = 'C:\chemin\vers\jdk-25'
 .\mvnw.cmd verify
 .\scripts\start-local.ps1
 ```
 
-La branche est proposée en pull request vers `develop`. Après fusion par l’encadrant, les étudiants mettront leur branche à jour depuis `develop` ; ne pas recopier tous ces fichiers dans chaque fonctionnalité.
+Le socle est intégré dans `develop`. Partir de cette branche à jour et créer sa branche de fonctionnalité ; ne pas recopier tous ces fichiers dans chaque fonctionnalité.
 
 Le script génère une clé de signature et trois mots de passe dans `.local/`, dossier ignoré par Git. Il démarre une base H2 persistante locale et l’API sur `http://127.0.0.1:8080`. Les secrets restent identiques aux redémarrages et les comptes existants ne sont pas réinitialisés.
 
