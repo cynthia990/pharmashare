@@ -1,10 +1,10 @@
 package be.profacile.pharmashare.domain.service.impl;
 
+import be.profacile.pharmashare.domain.model.EtatLot;
 import be.profacile.pharmashare.domain.model.Lot;
 import be.profacile.pharmashare.domain.repository.*;
 import be.profacile.pharmashare.domain.security.*;
 import be.profacile.pharmashare.domain.service.LotService;
-import be.profacile.pharmashare.domain.dto.request.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
@@ -25,22 +25,25 @@ public class LotServiceImpl implements LotService {
         this.autorisation = autorisation;
     }
 
+    // Contrat de référence : LotServiceExerciceTest (-Pexercices-services).
     // UML : Scénario de déclaration d’un surplus ; activité des contrôles, séquence de persistance et état initial.
     @Override
     @Transactional
-    public Lot creer(Long pharmacieId, CreationLotRequest request, CompteConnecte compte) {
+    public Lot creer(Long pharmacieId, Long medicamentId, Lot donnees, CompteConnecte compte) {
+        // TODO : donnees vient du mapper REST ; vérifier ses champs métier. Les relations sont chargées via les identifiants séparés, jamais acceptées aveuglément.
         // TODO 1. Relire le scénario nominal de saisie d’un lot et les alternatives « référence absente », « quantité/prix invalides » ; vérifier les relations sur le diagramme de classes.
         // TODO 2. Appeler autorisation.verifier(compte, pharmacieId) : le compte ne peut pas créer un lot pour une autre pharmacie, sauf ADMIN.
-        // TODO 3. Vérifier request et ses identifiants ; charger pharmacie via pharmacies.findById et médicament via medicaments.findById ; sinon RessourceIntrouvableException.
+        // TODO 3. Vérifier donnees et ses identifiants ; charger pharmacie via pharmacies.findById et médicament via medicaments.findById ; sinon RessourceIntrouvableException.
         // TODO 4. Contrôler numeroLot non blanc (maximum 255), datePeremption renseignée et quantite non nulle strictement positive.
         // TODO 5. Contrôler prixNormal non nul et non négatif ; si prixReduit est renseigné, vérifier 0 <= prixReduit <= prixNormal. Utiliser BigDecimal.compareTo.
         // TODO 6. Le ticket ne définit pas encore le seuil de durée restante : le faire valider avec l’encadrant. Une proposition future exige une date future, mais cette méthode crée un brouillon A_COMPLETER.
-        // TODO 7. Construire Lot et renseigner numéro, date, quantité, prix et les deux entités chargées ; laisser JPA générer id.
+        // TODO 7. Copier les seuls champs autorisés de donnees (issu du mapper REST), puis associer les deux entités chargées ; laisser JPA générer id.
         // TODO 8. Fixer côté serveur EtatLot.A_COMPLETER, conformément au contrat initial ; aucun statut ou propriétaire libre dans le DTO.
         // TODO 9. Enregistrer avec lots.saveAndFlush dans cette transaction puis retourner le lot ; ne pas effectuer un don, une réservation ou une proposition automatiquement.
         throw new UnsupportedOperationException("PHARMA-17 : LotService.creer à implémenter");
     }
 
+    // Contrat de référence : LotServiceExerciceTest (-Pexercices-services).
     // UML : Séquence « consulter les lots de son officine » ; alternative de refus d’accès.
     @Override
     public List<Lot> rechercherParPharmacie(Long pharmacieId, CompteConnecte compte) {
@@ -51,6 +54,7 @@ public class LotServiceImpl implements LotService {
         throw new UnsupportedOperationException("PHARMA-17 : LotService.rechercherParPharmacie à implémenter");
     }
 
+    // Contrat de référence : LotServiceExerciceTest (-Pexercices-services).
     // UML : Séquence de lecture d’un lot ; autorisation déterminée à partir de sa vraie pharmacie.
     @Override
     public Lot consulter(Long id, CompteConnecte compte) {

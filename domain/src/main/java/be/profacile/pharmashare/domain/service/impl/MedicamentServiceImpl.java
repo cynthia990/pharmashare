@@ -1,10 +1,10 @@
 package be.profacile.pharmashare.domain.service.impl;
 
+import be.profacile.pharmashare.domain.model.Lot;
 import be.profacile.pharmashare.domain.model.Medicament;
 import be.profacile.pharmashare.domain.repository.*;
 import be.profacile.pharmashare.domain.security.*;
 import be.profacile.pharmashare.domain.service.MedicamentService;
-import be.profacile.pharmashare.domain.dto.request.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
@@ -19,6 +19,7 @@ public class MedicamentServiceImpl implements MedicamentService {
         this.medicaments = medicaments;
     }
 
+    // Contrat de référence : MedicamentServiceExerciceTest (-Pexercices-services).
     // UML : Scénario de recherche ; activité « saisir le filtre → rechercher → afficher ».
     @Override
     public List<Medicament> rechercher(String codeCnk) {
@@ -30,6 +31,7 @@ public class MedicamentServiceImpl implements MedicamentService {
         throw new UnsupportedOperationException("PHARMA-15 : MedicamentService.rechercher à implémenter");
     }
 
+    // Contrat de référence : MedicamentServiceExerciceTest (-Pexercices-services).
     // UML : Séquence de consultation : service → repository → entité, alternative « absent ».
     @Override
     public Medicament consulter(Long id) {
@@ -40,12 +42,14 @@ public class MedicamentServiceImpl implements MedicamentService {
         throw new UnsupportedOperationException("PHARMA-15 : MedicamentService.consulter à implémenter");
     }
 
+    // Contrat de référence : MedicamentServiceExerciceTest (-Pexercices-services).
     // UML : Scénario de création d’une référence ; activité de validation puis séquence de sauvegarde.
     @Override
     @Transactional
-    public Medicament creer(CreationMedicamentRequest request, CompteConnecte compte) {
-        // TODO 1. Vérifier côté service que compte est présent et compte.estAdmin() ; sinon AccesInterditException. Ne pas recevoir le rôle dans request.
-        // TODO 2. Vérifier que request est présente ; contrôler CNK de 7 chiffres, nom et principeActif non blancs et de longueur compatible avec les colonnes (255).
+    public Medicament creer(Medicament donnees, CompteConnecte compte) {
+        // TODO : donnees vient du mapper REST ; vérifier ses champs métier. Les relations sont chargées via les identifiants séparés, jamais acceptées aveuglément.
+        // TODO 1. Vérifier côté service que compte est présent et compte.estAdmin() ; sinon AccesInterditException. Ne pas recevoir le rôle dans donnees.
+        // TODO 2. Vérifier que donnees est présente ; contrôler CNK de 7 chiffres, nom et principeActif non blancs et de longueur compatible avec les colonnes (255).
         // TODO 3. Rechercher le CNK avec medicaments.findByCodeCnk ; si déjà utilisé, lever ConflitMetierException.
         // TODO 4. Construire Medicament, renseigner codeCnk, nom et principeActif ; laisser JPA générer id.
         // TODO 5. Appeler medicaments.saveAndFlush : la contrainte unique SQL reste indispensable en cas de créations concurrentes.
