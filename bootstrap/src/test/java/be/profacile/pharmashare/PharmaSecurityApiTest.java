@@ -39,7 +39,7 @@ class PharmaSecurityApiTest extends JwtTestSupport {
     /** Contrôleurs de test uniquement : ne réalise pas les tickets métier des étudiants. */
     @RestController
     static class EndpointsDeTest {
-        @PostMapping("/api/medicaments") Map<String, String> creationAdmin() { return Map.of("resultat", "autorise"); }
+
         @PostMapping("/api/partenaires") Map<String, String> partenaireAdmin() { return Map.of("resultat", "autorise"); }
         @PatchMapping("/api/partenaires/{id}/habilitation") Map<String, String> habilitation(@PathVariable Long id) { return Map.of("resultat", "autorise"); }
         @GetMapping("/api/pharmacies/{id}") Map<String, Long> consultationPublique(@PathVariable Long id) { return Map.of("id", id); }
@@ -138,9 +138,14 @@ class PharmaSecurityApiTest extends JwtTestSupport {
     }
     @Test void creationEtHabilitationSontReserveesAdmin() throws Exception {
         for (String endpoint : new String[]{"/api/medicaments", "/api/partenaires"}) {
+            // 201 : vrai endpoint médicaments ; 200 : faux endpoint partenaires tant que son ticket n'est pas intégré.
+            int statutCreation = endpoint.equals("/api/medicaments") ? 201 : 200;
             mvc.perform(post(endpoint)).andExpect(status().isUnauthorized());
             mvc.perform(post(endpoint).header("Authorization", "Bearer "+token(pharma1))).andExpect(status().isForbidden());
-            mvc.perform(post(endpoint).header("Authorization", "Bearer "+token(admin))).andExpect(status().isOk());
+            mvc.perform(post(endpoint).header("Authorization", "Bearer "+token(admin))
+                            .contentType("application/json")
+                            .content("{\"codeCnk\":\"1234567\",\"nom\":\"Medicament fictif\",\"principeActif\":\"Substance fictive\"}"))
+                    .andExpect(status().is(statutCreation));
         }
         mvc.perform(patch("/api/partenaires/1/habilitation").header("Authorization", "Bearer "+token(pharma1))).andExpect(status().isForbidden());
         mvc.perform(patch("/api/partenaires/1/habilitation").header("Authorization", "Bearer "+token(admin))).andExpect(status().isOk());
